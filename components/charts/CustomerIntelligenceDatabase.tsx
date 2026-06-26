@@ -11,12 +11,12 @@ interface CustomerData {
   country: string
   cityIndustrialCluster: string
   endUseIndustry: string
-  facilityType: string
-  // Product/Door Information
-  primaryDoorType: string
-  automationLevel: string
-  material: string
-  installedIndustrialDoorBase: string
+  vehicleSegmentServed: string
+  // Product/Component Information
+  primaryComponentType: string
+  propulsionTypeFocus: string
+  salesChannelType: string
+  remanCapacityUnitsPerYear: string
   // Contact Details
   keyContactPerson: string
   designation: string
@@ -31,7 +31,7 @@ interface CustomerData {
   // Purchasing Behaviour (for Proposition 3)
   decisionMakers: string
   currentSupplierSetup: string
-  currentMaintenanceModel: string
+  currentProcurementModel: string
   // Opportunity & Project Status (for Proposition 3)
   priorityLevel: string
   expectedOpportunitySize: string
@@ -40,152 +40,209 @@ interface CustomerData {
   customerBenchmarkingSummary: string
 }
 
-// Sample data for Industrial Door Industry
 const sampleCustomerData: CustomerData[] = [
   {
     sNo: 1,
-    customerPlantOrganizationName: 'Tata Steel - Jamshedpur Plant',
-    parentGroupHoldingCompany: 'Tata Group',
-    country: 'India',
-    cityIndustrialCluster: 'Jamshedpur Industrial Zone',
-    endUseIndustry: 'Steel Manufacturing',
-    facilityType: 'Manufacturing Plant',
-    primaryDoorType: 'High-Speed Rolling Doors',
-    automationLevel: 'Fully Automated',
-    material: 'Steel with Insulated Panels',
-    installedIndustrialDoorBase: '45 doors / 12 bays / 4m x 5m',
-    keyContactPerson: 'Rajesh Kumar',
-    designation: 'Plant Manager - Facilities',
-    emailAddress: 'r.kumar@tatasteel.com',
-    phoneNumber: '+91 98765 43210',
-    linkedInProfile: 'linkedin.com/in/rajeshkumar-tata',
-    websiteUrl: 'www.tatasteel.com',
+    customerPlantOrganizationName: 'LKQ Corporation – Remanufacturing Division',
+    parentGroupHoldingCompany: 'LKQ Corporation',
+    country: 'United States',
+    cityIndustrialCluster: 'Nashville, TN – Automotive Aftermarket Hub',
+    endUseIndustry: 'Automotive Parts Remanufacturing',
+    vehicleSegmentServed: 'Passenger Cars, Light Commercial Vehicles',
+    primaryComponentType: 'Engine Core Components, Transmission and Drivetrain Components',
+    propulsionTypeFocus: 'ICE Vehicles',
+    salesChannelType: 'Aftermarket',
+    remanCapacityUnitsPerYear: '1.2M units/year',
+    keyContactPerson: 'Mark Patterson',
+    designation: 'VP – Remanufacturing Operations',
+    emailAddress: 'm.patterson@lkqcorp.com',
+    phoneNumber: '+1 615-234-5678',
+    linkedInProfile: 'linkedin.com/in/markpatterson-lkq',
+    websiteUrl: 'www.lkqcorp.com',
     primaryNeedFocus: 'Products',
-    keyProductNeeds: 'High-speed doors, insulation, safety sensors',
-    keyServiceNeeds: 'Installation, AMC, emergency repair',
-    decisionMakers: 'Plant Manager, Maintenance Head, Procurement',
-    currentSupplierSetup: 'OEM / Multi-vendor',
-    currentMaintenanceModel: 'Mixed',
+    keyProductNeeds: 'Engine cores, transmission cores, remanufactured alternators, starters',
+    keyServiceNeeds: 'Core return logistics, quality certification, OEM compatibility testing',
+    decisionMakers: 'VP Operations, Chief Procurement Officer, Plant Manager',
+    currentSupplierSetup: 'Multi-vendor / OEM core suppliers',
+    currentProcurementModel: 'Mixed (in-house + outsourced)',
     priorityLevel: 'High',
-    expectedOpportunitySize: 'Large (₹50L+)',
-    plannedProjects: 'Plant expansion, Safety compliance retrofit',
-    customerBenchmarkingSummary: 'High potential - Strategic account'
+    expectedOpportunitySize: 'Large ($5M+)',
+    plannedProjects: 'EV component reman pilot, Capacity expansion – Southeast US',
+    customerBenchmarkingSummary: 'Tier-1 remanufacturer – Strategic account, high volume'
   },
   {
     sNo: 2,
-    customerPlantOrganizationName: 'Amazon Fulfillment Center',
-    parentGroupHoldingCompany: 'Amazon Inc.',
+    customerPlantOrganizationName: 'Mahindra MSTC Recycling Pvt. Ltd.',
+    parentGroupHoldingCompany: 'Mahindra Group',
     country: 'India',
-    cityIndustrialCluster: 'Bhiwandi Logistics Hub',
-    endUseIndustry: 'E-commerce & Logistics',
-    facilityType: 'Warehouse / Distribution Center',
-    primaryDoorType: 'Dock Levelers & Sectional Doors',
-    automationLevel: 'Semi-Automated',
-    material: 'Insulated Steel Panels',
-    installedIndustrialDoorBase: '120 doors / 48 bays / 3m x 4m',
-    keyContactPerson: 'Priya Sharma',
-    designation: 'Operations Manager',
-    emailAddress: 'p.sharma@amazon.com',
-    phoneNumber: '+91 98234 56789',
-    linkedInProfile: 'linkedin.com/in/priyasharma-amazon',
-    websiteUrl: 'www.amazon.in',
+    cityIndustrialCluster: 'Pune Automotive Cluster',
+    endUseIndustry: 'Automotive Parts Remanufacturing',
+    vehicleSegmentServed: 'Passenger Cars, Three-Wheelers, Two-Wheelers',
+    primaryComponentType: 'Rotating Electrical Components, Fuel Injection Systems',
+    propulsionTypeFocus: 'ICE Vehicles, Hybrid Vehicles',
+    salesChannelType: 'OEM, Aftermarket',
+    remanCapacityUnitsPerYear: '350K units/year',
+    keyContactPerson: 'Suresh Rajagopalan',
+    designation: 'Head – Circular Economy & Remanufacturing',
+    emailAddress: 's.rajagopalan@mahindra.com',
+    phoneNumber: '+91 20-4567-8901',
+    linkedInProfile: 'linkedin.com/in/sureshrajagopalan-mahindra',
+    websiteUrl: 'www.mahindra.com',
     primaryNeedFocus: 'Both',
-    keyProductNeeds: 'Dock doors, loading bay equipment, seals',
-    keyServiceNeeds: 'Installation, maintenance, AMC, rapid repair',
-    decisionMakers: 'Operations Manager, Facility Manager, Procurement',
-    currentSupplierSetup: 'Multi-vendor / EPC',
-    currentMaintenanceModel: 'Outsourced',
+    keyProductNeeds: 'Alternators, starters, fuel injectors, diesel pump units',
+    keyServiceNeeds: 'End-of-life vehicle dismantling, core collection, remanufacturing audit',
+    decisionMakers: 'Business Head, Technical Director, Procurement Manager',
+    currentSupplierSetup: 'OEM partnerships + authorized remanufacturers',
+    currentProcurementModel: 'In-house with OEM tie-ups',
     priorityLevel: 'High',
-    expectedOpportunitySize: 'Large (₹75L+)',
-    plannedProjects: 'New fulfillment center, Automation upgrade',
-    customerBenchmarkingSummary: 'High potential - Large fleet'
+    expectedOpportunitySize: 'Large (₹8Cr+)',
+    plannedProjects: 'ELV regulation compliance, Hybrid component reman program',
+    customerBenchmarkingSummary: 'Growing reman program – OEM-backed, policy-driven expansion'
   },
   {
     sNo: 3,
-    customerPlantOrganizationName: 'Nestle India - Nanjangud Factory',
-    parentGroupHoldingCompany: 'Nestle S.A.',
-    country: 'India',
-    cityIndustrialCluster: 'Nanjangud Food Processing Zone',
-    endUseIndustry: 'Food & Beverage',
-    facilityType: 'Food Processing Plant',
-    primaryDoorType: 'Hygienic High-Speed Doors',
-    automationLevel: 'Fully Automated',
-    material: 'Stainless Steel / PVC',
-    installedIndustrialDoorBase: '65 doors / 20 bays / 2.5m x 3m',
-    keyContactPerson: 'Amit Verma',
-    designation: 'Engineering Head',
-    emailAddress: 'a.verma@nestle.com',
-    phoneNumber: '+91 99887 65432',
-    linkedInProfile: 'linkedin.com/in/amitverma-nestle',
-    websiteUrl: 'www.nestle.in',
+    customerPlantOrganizationName: 'Bosch Remanufacturing – Europe',
+    parentGroupHoldingCompany: 'Robert Bosch GmbH',
+    country: 'Germany',
+    cityIndustrialCluster: 'Stuttgart Automotive Hub',
+    endUseIndustry: 'Automotive Parts Remanufacturing',
+    vehicleSegmentServed: 'Passenger Cars, Commercial Vehicles',
+    primaryComponentType: 'Vehicle Electronic Control Units and Mechatronics, Air Management and Turbocharging Components',
+    propulsionTypeFocus: 'ICE Vehicles, Hybrid Vehicles, Electric Vehicles',
+    salesChannelType: 'OEM, Aftermarket',
+    remanCapacityUnitsPerYear: '5M units/year',
+    keyContactPerson: 'Hans-Jürgen Weber',
+    designation: 'Director – Aftermarket & Remanufacturing EMEA',
+    emailAddress: 'h.weber@bosch.com',
+    phoneNumber: '+49 711-800-5432',
+    linkedInProfile: 'linkedin.com/in/hjweber-bosch',
+    websiteUrl: 'www.bosch-reman.com',
     primaryNeedFocus: 'Products',
-    keyProductNeeds: 'Hygienic doors, clean room doors, air curtains',
-    keyServiceNeeds: 'Installation, scheduled maintenance, retrofit',
-    decisionMakers: 'Engineering Head, Quality Manager, Procurement',
-    currentSupplierSetup: 'OEM / Dealers',
-    currentMaintenanceModel: 'In-house',
-    priorityLevel: 'Medium',
-    expectedOpportunitySize: 'Medium (₹25-50L)',
-    plannedProjects: 'Compliance upgrade, Capacity expansion',
-    customerBenchmarkingSummary: 'High potential - Premium segment'
+    keyProductNeeds: 'ECUs, turbochargers, diesel injectors, ABS modules, EV power electronics',
+    keyServiceNeeds: 'Exchange program management, warranty support, technical training',
+    decisionMakers: 'VP Aftermarket, Regional Sales Director, R&D Head',
+    currentSupplierSetup: 'OEM-authorized remanufacturing network',
+    currentProcurementModel: 'Centralized OEM-managed',
+    priorityLevel: 'High',
+    expectedOpportunitySize: 'Large (€20M+)',
+    plannedProjects: 'EV e-motor reman launch, EURO 7 compliance components',
+    customerBenchmarkingSummary: 'Global leader – OEM benchmark account, EV reman pioneer'
   },
   {
     sNo: 4,
-    customerPlantOrganizationName: 'Maruti Suzuki - Manesar Plant',
-    parentGroupHoldingCompany: 'Suzuki Motor Corporation',
-    country: 'India',
-    cityIndustrialCluster: 'Manesar Automotive Hub',
-    endUseIndustry: 'Automotive Manufacturing',
-    facilityType: 'Assembly Plant',
-    primaryDoorType: 'High-Speed & Sectional Doors',
-    automationLevel: 'Fully Automated',
-    material: 'Galvanized Steel',
-    installedIndustrialDoorBase: '200 doors / 60 bays / Various sizes',
-    keyContactPerson: 'Suresh Nair',
-    designation: 'VP - Plant Engineering',
-    emailAddress: 's.nair@maruti.co.in',
-    phoneNumber: '+91 98102 34567',
-    linkedInProfile: 'linkedin.com/in/sureshnair-maruti',
-    websiteUrl: 'www.marutisuzuki.com',
-    primaryNeedFocus: 'Both',
-    keyProductNeeds: 'Paint booth doors, assembly line doors, safety doors',
-    keyServiceNeeds: 'AMC, emergency repair, retrofit, installation',
-    decisionMakers: 'VP Engineering, Maintenance Head, Central Procurement',
-    currentSupplierSetup: 'OEM / Multi-vendor',
-    currentMaintenanceModel: 'Mixed',
-    priorityLevel: 'High',
-    expectedOpportunitySize: 'Large (₹1Cr+)',
-    plannedProjects: 'New model line, Automation upgrade',
-    customerBenchmarkingSummary: 'High potential - Strategic'
+    customerPlantOrganizationName: 'TruckPro LLC – Fleet Services',
+    parentGroupHoldingCompany: 'The Tempur-Pedic (Private)',
+    country: 'United States',
+    cityIndustrialCluster: 'Memphis, TN – Logistics Corridor',
+    endUseIndustry: 'Commercial Vehicle Fleet Maintenance',
+    vehicleSegmentServed: 'Medium and Heavy Commercial Vehicles, Buses and Coaches',
+    primaryComponentType: 'Brake and Hydraulic Components, Steering Components, Suspension Components',
+    propulsionTypeFocus: 'ICE Vehicles',
+    salesChannelType: 'Aftermarket',
+    remanCapacityUnitsPerYear: '200K units/year (procurement)',
+    keyContactPerson: 'David Crenshaw',
+    designation: 'Director – Fleet Parts Procurement',
+    emailAddress: 'd.crenshaw@truckpro.com',
+    phoneNumber: '+1 901-345-6789',
+    linkedInProfile: 'linkedin.com/in/davidcrenshaw-truckpro',
+    websiteUrl: 'www.truckpro.com',
+    primaryNeedFocus: 'Services',
+    keyProductNeeds: 'Remanufactured brake calipers, power steering pumps, suspension arms',
+    keyServiceNeeds: 'Fleet maintenance contracts, on-site service, rapid delivery',
+    decisionMakers: 'Fleet Manager, Parts Director, Operations VP',
+    currentSupplierSetup: 'Multi-vendor aftermarket distributors',
+    currentProcurementModel: 'Outsourced – catalog-based',
+    priorityLevel: 'Medium',
+    expectedOpportunitySize: 'Medium ($1–3M)',
+    plannedProjects: 'Fleet electrification study, Supplier consolidation',
+    customerBenchmarkingSummary: 'Fleet operator – High repeat volume, price-sensitive'
   },
   {
     sNo: 5,
-    customerPlantOrganizationName: 'DHL Supply Chain - Cold Storage',
-    parentGroupHoldingCompany: 'Deutsche Post DHL Group',
-    country: 'India',
-    cityIndustrialCluster: 'Pune Logistics Park',
-    endUseIndustry: 'Cold Chain Logistics',
-    facilityType: 'Cold Storage Facility',
-    primaryDoorType: 'Cold Room Doors & Air Curtains',
-    automationLevel: 'Semi-Automated',
-    material: 'Insulated Panels / PU Core',
-    installedIndustrialDoorBase: '35 doors / 15 bays / 2m x 3m',
-    keyContactPerson: 'Ankit Jain',
-    designation: 'Facility Manager',
-    emailAddress: 'a.jain@dhl.com',
-    phoneNumber: '+91 97654 32109',
-    linkedInProfile: 'linkedin.com/in/ankitjain-dhl',
-    websiteUrl: 'www.dhl.com',
-    primaryNeedFocus: 'Services',
-    keyProductNeeds: 'Cold room doors, strip curtains, seals',
-    keyServiceNeeds: 'Maintenance, emergency repair, AMC',
-    decisionMakers: 'Facility Manager, Operations Head, Procurement',
-    currentSupplierSetup: 'Dealers / EPC',
-    currentMaintenanceModel: 'Outsourced',
+    customerPlantOrganizationName: 'Guangzhou DAQI Auto Parts Co. Ltd.',
+    parentGroupHoldingCompany: 'Independent',
+    country: 'China',
+    cityIndustrialCluster: 'Guangzhou – Pearl River Delta Auto Zone',
+    endUseIndustry: 'Automotive Parts Remanufacturing',
+    vehicleSegmentServed: 'Passenger Cars, Two-Wheelers, Three-Wheelers',
+    primaryComponentType: 'Climate Control Components, Rotating Electrical Components',
+    propulsionTypeFocus: 'ICE Vehicles, Electric Vehicles',
+    salesChannelType: 'Aftermarket',
+    remanCapacityUnitsPerYear: '600K units/year',
+    keyContactPerson: 'Li Wei',
+    designation: 'General Manager',
+    emailAddress: 'liwei@daqiparts.cn',
+    phoneNumber: '+86 20-8876-5432',
+    linkedInProfile: 'linkedin.com/in/liwei-daqi',
+    websiteUrl: 'www.daqiparts.cn',
+    primaryNeedFocus: 'Both',
+    keyProductNeeds: 'AC compressors, alternators, starters, EV motors',
+    keyServiceNeeds: 'Core sourcing, export certification, technical partnership',
+    decisionMakers: 'GM, Sales Manager, Technical Head',
+    currentSupplierSetup: 'In-house + domestic core suppliers',
+    currentProcurementModel: 'In-house with export focus',
     priorityLevel: 'Medium',
-    expectedOpportunitySize: 'Medium (₹20-40L)',
-    plannedProjects: 'Cold chain expansion, Retrofit',
-    customerBenchmarkingSummary: 'High potential - Growing segment'
+    expectedOpportunitySize: 'Large (¥15M+)',
+    plannedProjects: 'NEV (New Energy Vehicle) reman expansion, Export market entry',
+    customerBenchmarkingSummary: 'Emerging EV reman player – High growth potential'
+  },
+  {
+    sNo: 6,
+    customerPlantOrganizationName: 'ZF Aftermarket GmbH – Reman Division',
+    parentGroupHoldingCompany: 'ZF Friedrichshafen AG',
+    country: 'Germany',
+    cityIndustrialCluster: 'Friedrichshafen – Drive Technology Hub',
+    endUseIndustry: 'Automotive Parts Remanufacturing',
+    vehicleSegmentServed: 'Passenger Cars, Commercial Vehicles, Buses and Coaches',
+    primaryComponentType: 'Transmission and Drivetrain Components, Steering Components',
+    propulsionTypeFocus: 'ICE Vehicles, Hybrid Vehicles, Electric Vehicles',
+    salesChannelType: 'OEM, Aftermarket',
+    remanCapacityUnitsPerYear: '3M units/year',
+    keyContactPerson: 'Michael Hartmann',
+    designation: 'Head – Remanufacturing & Circular Economy',
+    emailAddress: 'm.hartmann@zf.com',
+    phoneNumber: '+49 7541-77-5678',
+    linkedInProfile: 'linkedin.com/in/michaelhartmann-zf',
+    websiteUrl: 'www.zf.com/aftermarket',
+    primaryNeedFocus: 'Products',
+    keyProductNeeds: 'Automatic transmissions, electric drive units, power steering systems',
+    keyServiceNeeds: 'Technical training, warranty programs, exchange logistics',
+    decisionMakers: 'Division President, Chief Technology Officer, Sales Director',
+    currentSupplierSetup: 'OEM internal reman + certified partner network',
+    currentProcurementModel: 'Centralized – OEM-managed',
+    priorityLevel: 'High',
+    expectedOpportunitySize: 'Large (€15M+)',
+    plannedProjects: '8-speed EV gearbox reman, Commercial vehicle electrification reman',
+    customerBenchmarkingSummary: 'Tier-1 supplier reman arm – Global strategic partner'
+  },
+  {
+    sNo: 7,
+    customerPlantOrganizationName: 'O\'Reilly Auto Parts – Reman Procurement',
+    parentGroupHoldingCompany: 'O\'Reilly Automotive Inc.',
+    country: 'United States',
+    cityIndustrialCluster: 'Springfield, MO – Retail Auto Parts Hub',
+    endUseIndustry: 'Automotive Aftermarket Retail',
+    vehicleSegmentServed: 'Passenger Cars, Light Commercial Vehicles',
+    primaryComponentType: 'Brake and Hydraulic Components, Engine Core Components, Rotating Electrical Components',
+    propulsionTypeFocus: 'ICE Vehicles, Hybrid Vehicles',
+    salesChannelType: 'Aftermarket',
+    remanCapacityUnitsPerYear: '10M units/year (retail distribution)',
+    keyContactPerson: 'Jennifer Mills',
+    designation: 'Category Manager – Remanufactured Parts',
+    emailAddress: 'j.mills@oreillyauto.com',
+    phoneNumber: '+1 417-862-3333',
+    linkedInProfile: 'linkedin.com/in/jennifermills-oreilly',
+    websiteUrl: 'www.oreillyauto.com',
+    primaryNeedFocus: 'Products',
+    keyProductNeeds: 'Reman calipers, alternators, starters, power steering pumps, water pumps',
+    keyServiceNeeds: 'Core deposit management, private label sourcing, SKU rationalization',
+    decisionMakers: 'Category Manager, VP Merchandising, Chief Buying Officer',
+    currentSupplierSetup: 'Multi-vendor reman suppliers (domestic + import)',
+    currentProcurementModel: 'Centralized buying – catalog-based',
+    priorityLevel: 'High',
+    expectedOpportunitySize: 'Large ($25M+)',
+    plannedProjects: 'Hybrid/EV parts expansion, Private label remanufacturing',
+    customerBenchmarkingSummary: 'Top-3 aftermarket retailer – High volume, national reach'
   }
 ]
 
@@ -231,8 +288,8 @@ export default function CustomerIntelligenceDatabase({ title }: CustomerIntellig
     setOpenPreposition(openPreposition === num ? null : num)
   }
 
-  // Preposition 1 Table - Customer Information + Contact Details
-  const renderPreposition1Table = () => (
+  // Proposition 1 – Customer Information + Contact Details
+  const renderProposition1Table = () => (
     <div className="overflow-x-auto">
       <table className="min-w-full border-collapse">
         <thead>
@@ -244,50 +301,34 @@ export default function CustomerIntelligenceDatabase({ title }: CustomerIntellig
               Contact Details
             </th>
           </tr>
-          <tr className="bg-gray-100">
+          <tr>
             {/* Customer Information */}
-            <th className="bg-[#FFF8DC] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[60px]">
-              S.No.
-            </th>
-            <th className="bg-[#FFF8DC] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[180px]">
-              Customer / Plant / Organization Name
-            </th>
-            <th className="bg-[#FFF8DC] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[150px]">
-              Parent Group / Holding Company
-            </th>
-            <th className="bg-[#FFF8DC] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[100px]">
-              Country
-            </th>
-            <th className="bg-[#FFF8DC] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[150px]">
-              City / Industrial Cluster
-            </th>
-            <th className="bg-[#FFF8DC] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[150px]">
-              End-use Industry
-            </th>
-            <th className="bg-[#FFF8DC] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[130px]">
-              Facility Type
-            </th>
+            <th className="bg-[#FFF8DC] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[50px]">S.No.</th>
+            <th className="bg-[#FFF8DC] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[200px]">Customer / Plant / Organization Name</th>
+            <th className="bg-[#FFF8DC] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[160px]">Parent Group / Holding Company</th>
+            <th className="bg-[#FFF8DC] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[100px]">Country</th>
+            <th className="bg-[#FFF8DC] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[160px]">City / Industrial Cluster</th>
+            <th className="bg-[#FFF8DC] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[160px]">End-use Industry</th>
+            <th className="bg-[#FFF8DC] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[160px]">Vehicle Segment Served</th>
             {/* Contact Details */}
-            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black whitespace-nowrap min-w-[130px]">Key Contact Person</th>
-            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black whitespace-nowrap min-w-[150px]">Designation / Department</th>
-            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black whitespace-nowrap min-w-[150px]">Email Address</th>
-            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black whitespace-nowrap min-w-[140px]">Phone/ WhatsApp Number</th>
-            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black whitespace-nowrap min-w-[150px]">LinkedIn Profile</th>
-            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black whitespace-nowrap min-w-[130px]">Website URL</th>
+            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[130px]">Key Contact Person</th>
+            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[160px]">Designation / Department</th>
+            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[160px]">Email Address</th>
+            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[150px]">Phone / WhatsApp Number</th>
+            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[160px]">LinkedIn Profile</th>
+            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[140px]">Website URL</th>
           </tr>
         </thead>
         <tbody>
           {sampleCustomerData.map((customer, index) => (
             <tr key={index} className={index % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
-              {/* Customer Information */}
               <td className="border border-gray-300 px-3 py-2 text-sm text-black text-center">{customer.sNo}</td>
               <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.customerPlantOrganizationName}</td>
               <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.parentGroupHoldingCompany}</td>
               <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.country}</td>
               <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.cityIndustrialCluster}</td>
               <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.endUseIndustry}</td>
-              <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.facilityType}</td>
-              {/* Contact Details */}
+              <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.vehicleSegmentServed}</td>
               <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.keyContactPerson}</td>
               <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.designation}</td>
               <td className="border border-gray-300 px-3 py-2 text-sm text-blue-600 hover:underline">
@@ -307,8 +348,8 @@ export default function CustomerIntelligenceDatabase({ title }: CustomerIntellig
     </div>
   )
 
-  // Preposition 2 Table - Customer Information + Contact Details + Needs & Pain Points
-  const renderPreposition2Table = () => (
+  // Proposition 2 – Customer Info + Contact + Component/Product Details + Needs & Pain Points
+  const renderProposition2Table = () => (
     <div className="overflow-x-auto">
       <table className="min-w-full border-collapse">
         <thead>
@@ -316,56 +357,66 @@ export default function CustomerIntelligenceDatabase({ title }: CustomerIntellig
             <th colSpan={7} className="bg-[#E8C4A0] border border-gray-300 px-3 py-2 text-center text-sm font-semibold text-black">
               Customer Information
             </th>
+            <th colSpan={4} className="bg-[#98D8C8] border border-gray-300 px-3 py-2 text-center text-sm font-semibold text-black">
+              Component / Product Profile
+            </th>
             <th colSpan={6} className="bg-[#87CEEB] border border-gray-300 px-3 py-2 text-center text-sm font-semibold text-black">
               Contact Details
             </th>
-            <th colSpan={3} className="bg-[#87CEEB] border border-gray-300 px-3 py-2 text-center text-sm font-semibold text-black">
-              Needs & Pain Points
+            <th colSpan={3} className="bg-[#FFD580] border border-gray-300 px-3 py-2 text-center text-sm font-semibold text-black">
+              Needs &amp; Pain Points
             </th>
           </tr>
-          <tr className="bg-gray-100">
+          <tr>
             {/* Customer Information */}
-            <th className="bg-[#FFF8DC] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[60px]">S.No.</th>
-            <th className="bg-[#FFF8DC] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[180px]">Customer / Plant / Organization Name</th>
-            <th className="bg-[#FFF8DC] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[150px]">Parent Group / Holding Company</th>
+            <th className="bg-[#FFF8DC] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[50px]">S.No.</th>
+            <th className="bg-[#FFF8DC] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[200px]">Customer / Plant / Organization Name</th>
+            <th className="bg-[#FFF8DC] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[160px]">Parent Group / Holding Company</th>
             <th className="bg-[#FFF8DC] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[100px]">Country</th>
-            <th className="bg-[#FFF8DC] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[150px]">City / Industrial Cluster</th>
-            <th className="bg-[#FFF8DC] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[150px]">End-use Industry</th>
-            <th className="bg-[#FFF8DC] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[130px]">Facility Type</th>
+            <th className="bg-[#FFF8DC] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[160px]">City / Industrial Cluster</th>
+            <th className="bg-[#FFF8DC] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[160px]">End-use Industry</th>
+            <th className="bg-[#FFF8DC] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[160px]">Vehicle Segment Served</th>
+            {/* Component / Product Profile */}
+            <th className="bg-[#C8EDE4] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[200px]">Primary Component Type</th>
+            <th className="bg-[#C8EDE4] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[150px]">Propulsion Type Focus</th>
+            <th className="bg-[#C8EDE4] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[140px]">Sales Channel Type</th>
+            <th className="bg-[#C8EDE4] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[160px]">Reman Capacity (Units/Year)</th>
             {/* Contact Details */}
-            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black whitespace-nowrap min-w-[130px]">Key Contact Person</th>
-            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black whitespace-nowrap min-w-[150px]">Designation / Department</th>
-            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black whitespace-nowrap min-w-[150px]">Email Address</th>
-            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black whitespace-nowrap min-w-[140px]">Phone/ WhatsApp Number</th>
-            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black whitespace-nowrap min-w-[150px]">LinkedIn Profile</th>
-            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black whitespace-nowrap min-w-[130px]">Website URL</th>
+            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[130px]">Key Contact Person</th>
+            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[160px]">Designation / Department</th>
+            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[160px]">Email Address</th>
+            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[150px]">Phone / WhatsApp Number</th>
+            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[160px]">LinkedIn Profile</th>
+            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[140px]">Website URL</th>
             {/* Needs & Pain Points */}
-            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[150px]">
+            <th className="bg-[#FFE8A0] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[150px]">
               <div>Primary Need Focus</div>
               <div className="font-normal text-[10px] text-gray-600">(Products / Services / Both)</div>
             </th>
-            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[200px]">
+            <th className="bg-[#FFE8A0] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[220px]">
               <div>Key Product Needs</div>
-              <div className="font-normal text-[10px] text-gray-600">(doors, automation, safety, insulation, seals, etc.)</div>
+              <div className="font-normal text-[10px] text-gray-600">(components, cores, assemblies, etc.)</div>
             </th>
-            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[220px]">
+            <th className="bg-[#FFE8A0] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[220px]">
               <div>Key Service Needs</div>
-              <div className="font-normal text-[10px] text-gray-600">(installation, maintenance, AMC, repair, retrofit, etc.)</div>
+              <div className="font-normal text-[10px] text-gray-600">(core return, certification, logistics, warranty)</div>
             </th>
           </tr>
         </thead>
         <tbody>
           {sampleCustomerData.map((customer, index) => (
             <tr key={index} className={index % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
-              {/* Customer Information */}
               <td className="border border-gray-300 px-3 py-2 text-sm text-black text-center">{customer.sNo}</td>
               <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.customerPlantOrganizationName}</td>
               <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.parentGroupHoldingCompany}</td>
               <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.country}</td>
               <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.cityIndustrialCluster}</td>
               <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.endUseIndustry}</td>
-              <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.facilityType}</td>
-              {/* Contact Details */}
+              <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.vehicleSegmentServed}</td>
+              <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.primaryComponentType}</td>
+              <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.propulsionTypeFocus}</td>
+              <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.salesChannelType}</td>
+              <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.remanCapacityUnitsPerYear}</td>
               <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.keyContactPerson}</td>
               <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.designation}</td>
               <td className="border border-gray-300 px-3 py-2 text-sm text-blue-600 hover:underline">
@@ -378,7 +429,6 @@ export default function CustomerIntelligenceDatabase({ title }: CustomerIntellig
               <td className="border border-gray-300 px-3 py-2 text-sm text-blue-600 hover:underline">
                 <a href={`https://${customer.websiteUrl}`} target="_blank" rel="noopener noreferrer">{customer.websiteUrl}</a>
               </td>
-              {/* Needs & Pain Points */}
               <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.primaryNeedFocus}</td>
               <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.keyProductNeeds}</td>
               <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.keyServiceNeeds}</td>
@@ -389,8 +439,8 @@ export default function CustomerIntelligenceDatabase({ title }: CustomerIntellig
     </div>
   )
 
-  // Preposition 3 Table - Customer Information + Contact Details + Needs & Pain Points + Purchasing Behaviour + Opportunity & Project Status + CMI Insights
-  const renderPreposition3Table = () => (
+  // Proposition 3 – Full Premium: Customer Info + Component Profile + Contact + Needs + Purchasing Behaviour + Opportunity + CMI Insights
+  const renderProposition3Table = () => (
     <div className="overflow-x-auto">
       <table className="min-w-full border-collapse">
         <thead>
@@ -398,67 +448,75 @@ export default function CustomerIntelligenceDatabase({ title }: CustomerIntellig
             <th colSpan={7} className="bg-[#E8C4A0] border border-gray-300 px-3 py-2 text-center text-sm font-semibold text-black">
               Customer Information
             </th>
+            <th colSpan={4} className="bg-[#98D8C8] border border-gray-300 px-3 py-2 text-center text-sm font-semibold text-black">
+              Component / Product Profile
+            </th>
             <th colSpan={6} className="bg-[#87CEEB] border border-gray-300 px-3 py-2 text-center text-sm font-semibold text-black">
               Contact Details
             </th>
-            <th colSpan={3} className="bg-[#87CEEB] border border-gray-300 px-3 py-2 text-center text-sm font-semibold text-black">
-              Needs & Pain Points
+            <th colSpan={3} className="bg-[#FFD580] border border-gray-300 px-3 py-2 text-center text-sm font-semibold text-black">
+              Needs &amp; Pain Points
             </th>
             <th colSpan={3} className="bg-[#9370DB] border border-gray-300 px-3 py-2 text-center text-sm font-semibold text-white">
               Purchasing Behaviour
             </th>
             <th colSpan={3} className="bg-[#D4A574] border border-gray-300 px-3 py-2 text-center text-sm font-semibold text-black">
-              Opportunity & Project Status
+              Opportunity &amp; Project Status
             </th>
             <th colSpan={1} className="bg-[#87CEEB] border border-gray-300 px-3 py-2 text-center text-sm font-semibold text-black">
               CMI Insights
             </th>
           </tr>
-          <tr className="bg-gray-100">
+          <tr>
             {/* Customer Information */}
-            <th className="bg-[#FFF8DC] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[60px]">S.No.</th>
-            <th className="bg-[#FFF8DC] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[180px]">Customer / Plant / Organization Name</th>
-            <th className="bg-[#FFF8DC] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[150px]">Parent Group / Holding Company</th>
+            <th className="bg-[#FFF8DC] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[50px]">S.No.</th>
+            <th className="bg-[#FFF8DC] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[200px]">Customer / Plant / Organization Name</th>
+            <th className="bg-[#FFF8DC] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[160px]">Parent Group / Holding Company</th>
             <th className="bg-[#FFF8DC] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[100px]">Country</th>
-            <th className="bg-[#FFF8DC] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[150px]">City / Industrial Cluster</th>
-            <th className="bg-[#FFF8DC] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[150px]">End-use Industry</th>
-            <th className="bg-[#FFF8DC] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[130px]">Facility Type</th>
+            <th className="bg-[#FFF8DC] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[160px]">City / Industrial Cluster</th>
+            <th className="bg-[#FFF8DC] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[160px]">End-use Industry</th>
+            <th className="bg-[#FFF8DC] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[160px]">Vehicle Segment Served</th>
+            {/* Component / Product Profile */}
+            <th className="bg-[#C8EDE4] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[200px]">Primary Component Type</th>
+            <th className="bg-[#C8EDE4] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[150px]">Propulsion Type Focus</th>
+            <th className="bg-[#C8EDE4] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[140px]">Sales Channel Type</th>
+            <th className="bg-[#C8EDE4] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[160px]">Reman Capacity (Units/Year)</th>
             {/* Contact Details */}
-            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black whitespace-nowrap min-w-[130px]">Key Contact Person</th>
-            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black whitespace-nowrap min-w-[150px]">Designation / Department</th>
-            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black whitespace-nowrap min-w-[150px]">Email Address</th>
-            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black whitespace-nowrap min-w-[140px]">Phone/ WhatsApp Number</th>
-            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black whitespace-nowrap min-w-[150px]">LinkedIn Profile</th>
-            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black whitespace-nowrap min-w-[130px]">Website URL</th>
+            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[130px]">Key Contact Person</th>
+            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[160px]">Designation / Department</th>
+            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[160px]">Email Address</th>
+            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[150px]">Phone / WhatsApp Number</th>
+            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[160px]">LinkedIn Profile</th>
+            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[140px]">Website URL</th>
             {/* Needs & Pain Points */}
-            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[150px]">
+            <th className="bg-[#FFE8A0] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[150px]">
               <div>Primary Need Focus</div>
               <div className="font-normal text-[10px] text-gray-600">(Products / Services / Both)</div>
             </th>
-            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[200px]">
+            <th className="bg-[#FFE8A0] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[220px]">
               <div>Key Product Needs</div>
-              <div className="font-normal text-[10px] text-gray-600">(doors, automation, safety, insulation, seals, etc.)</div>
+              <div className="font-normal text-[10px] text-gray-600">(components, cores, assemblies, etc.)</div>
             </th>
-            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[220px]">
+            <th className="bg-[#FFE8A0] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[220px]">
               <div>Key Service Needs</div>
-              <div className="font-normal text-[10px] text-gray-600">(installation, maintenance, AMC, repair, retrofit, etc.)</div>
+              <div className="font-normal text-[10px] text-gray-600">(core return, certification, logistics, warranty)</div>
             </th>
             {/* Purchasing Behaviour */}
-            <th className="bg-[#DDA0DD] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[200px]">
+            <th className="bg-[#DDA0DD] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[210px]">
               <div>Decision Makers</div>
-              <div className="font-normal text-[10px] text-gray-600">(facility manager, maintenance head, procurement, etc.)</div>
+              <div className="font-normal text-[10px] text-gray-600">(plant manager, VP procurement, technical head, etc.)</div>
             </th>
-            <th className="bg-[#DDA0DD] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[200px]">
+            <th className="bg-[#DDA0DD] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[210px]">
               <div>Current Supplier Setup</div>
-              <div className="font-normal text-[10px] text-gray-600">(OEM / dealers / EPC / multi-vendor / in-house)</div>
+              <div className="font-normal text-[10px] text-gray-600">(OEM / dealers / multi-vendor / in-house)</div>
             </th>
-            <th className="bg-[#DDA0DD] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[200px]">
-              <div>Current Maintenance Model</div>
+            <th className="bg-[#DDA0DD] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[210px]">
+              <div>Current Procurement Model</div>
               <div className="font-normal text-[10px] text-gray-600">(in-house / outsourced / mixed)</div>
             </th>
             {/* Opportunity & Project Status */}
             <th className="bg-[#DEB887] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[180px]">
-              <div>Priority Level for Door Upgrade / Service</div>
+              <div>Priority Level</div>
               <div className="font-normal text-[10px] text-gray-600">(Low / Medium / High)</div>
             </th>
             <th className="bg-[#DEB887] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[180px]">
@@ -467,27 +525,29 @@ export default function CustomerIntelligenceDatabase({ title }: CustomerIntellig
             </th>
             <th className="bg-[#DEB887] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[220px]">
               <div>Planned Projects / Triggers</div>
-              <div className="font-normal text-[10px] text-gray-600">(expansion, retrofit, compliance, automation)</div>
+              <div className="font-normal text-[10px] text-gray-600">(expansion, EV reman, compliance, capacity)</div>
             </th>
             {/* CMI Insights */}
-            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[200px]">
+            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[210px]">
               <div>Customer Benchmarking Summary</div>
-              <div className="font-normal text-[10px] text-gray-600">(Potential Customers / Peer Group)</div>
+              <div className="font-normal text-[10px] text-gray-600">(Potential / Peer Group / Strategic)</div>
             </th>
           </tr>
         </thead>
         <tbody>
           {sampleCustomerData.map((customer, index) => (
             <tr key={index} className={index % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
-              {/* Customer Information */}
               <td className="border border-gray-300 px-3 py-2 text-sm text-black text-center">{customer.sNo}</td>
               <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.customerPlantOrganizationName}</td>
               <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.parentGroupHoldingCompany}</td>
               <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.country}</td>
               <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.cityIndustrialCluster}</td>
               <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.endUseIndustry}</td>
-              <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.facilityType}</td>
-              {/* Contact Details */}
+              <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.vehicleSegmentServed}</td>
+              <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.primaryComponentType}</td>
+              <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.propulsionTypeFocus}</td>
+              <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.salesChannelType}</td>
+              <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.remanCapacityUnitsPerYear}</td>
               <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.keyContactPerson}</td>
               <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.designation}</td>
               <td className="border border-gray-300 px-3 py-2 text-sm text-blue-600 hover:underline">
@@ -500,19 +560,15 @@ export default function CustomerIntelligenceDatabase({ title }: CustomerIntellig
               <td className="border border-gray-300 px-3 py-2 text-sm text-blue-600 hover:underline">
                 <a href={`https://${customer.websiteUrl}`} target="_blank" rel="noopener noreferrer">{customer.websiteUrl}</a>
               </td>
-              {/* Needs & Pain Points */}
               <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.primaryNeedFocus}</td>
               <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.keyProductNeeds}</td>
               <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.keyServiceNeeds}</td>
-              {/* Purchasing Behaviour */}
               <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.decisionMakers}</td>
               <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.currentSupplierSetup}</td>
-              <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.currentMaintenanceModel}</td>
-              {/* Opportunity & Project Status */}
+              <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.currentProcurementModel}</td>
               <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.priorityLevel}</td>
               <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.expectedOpportunitySize}</td>
               <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.plannedProjects}</td>
-              {/* CMI Insights */}
               <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.customerBenchmarkingSummary}</td>
             </tr>
           ))}
@@ -526,27 +582,27 @@ export default function CustomerIntelligenceDatabase({ title }: CustomerIntellig
       <h2 className="text-xl font-bold text-black mb-6">Customer Intelligence Database</h2>
 
       <Preposition
-        title="Proposition 1 - Basic"
+        title="Proposition 1 – Basic (Customer Information + Contact Details)"
         isOpen={openPreposition === 1}
         onToggle={() => togglePreposition(1)}
       >
-        {renderPreposition1Table()}
+        {renderProposition1Table()}
       </Preposition>
 
       <Preposition
-        title="Proposition 2 - Advanced"
+        title="Proposition 2 – Advanced (+ Component Profile + Needs & Pain Points)"
         isOpen={openPreposition === 2}
         onToggle={() => togglePreposition(2)}
       >
-        {renderPreposition2Table()}
+        {renderProposition2Table()}
       </Preposition>
 
       <Preposition
-        title="Proposition 3 - Premium"
+        title="Proposition 3 – Premium (+ Purchasing Behaviour + Opportunity & Project Status + CMI Insights)"
         isOpen={openPreposition === 3}
         onToggle={() => togglePreposition(3)}
       >
-        {renderPreposition3Table()}
+        {renderProposition3Table()}
       </Preposition>
     </div>
   )

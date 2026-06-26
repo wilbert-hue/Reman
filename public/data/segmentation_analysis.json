@@ -1,28 +1,41 @@
 {
   "Global": {
-    "By Type": {
-      "Sub-Normothermic Perfusion (20–34°C)": {},
-      "Warm or Normothermic Perfusion (35–37°C)": {}
+    "By Component Type": {
+      "Engine Core Components": {},
+      "Transmission and Drivetrain Components": {},
+      "Rotating Electrical Components": {},
+      "Brake and Hydraulic Components": {},
+      "Steering Components": {},
+      "Suspension Components": {},
+      "Fuel Injection Systems": {},
+      "Air Management and Turbocharging Components": {},
+      "Vehicle Electronic Control Units and Mechatronics": {},
+      "Climate Control Components": {},
+      "Other Remanufactured Automotive Parts": {}
     },
-    "By Organ Type": {
-      "Liver": {},
-      "Heart": {},
-      "Lung": {},
-      "Kidney": {},
-      "Others (Pancreas, Small bowel / Intestine, Composite Tissues / Limb Perfusion (emerging use cases))": {}
+    "By Vehicle Type": {
+      "Passenger Cars": {},
+      "Commercial Vehicle": {},
+      "Buses and Coaches": {},
+      "Two-Wheelers": {},
+      "Three-Wheelers": {},
+      "Others (Off-Highway Vehicles, Motorsport Vehicles, Defense Vehicles and Emergency Vehicles, etc.)": {}
     },
-    "Application / Use Case": {
-      "Organ Preservation": {},
-      "Viability Assessment": {},
-      "Physiologic Transport": {},
-      "Reconditioning Marginal Organs": {},
-      "Others (Research Use / Protocol development)": {}
+    "By Propulsion Type": {
+      "ICE Vehicles": {},
+      "Hybrid Vehicles": {},
+      "Electric Vehicles": {}
     },
-    "By End User": {
-      "Hospitals & Clinics": {},
-      "Specialty Clinic/Centers": {},
-      "Transplant Centers": {},
-      "Others (Research Institutes/Centers, Organ Procurement Organizations, etc.)": {}
+    "By Sales Channel": {
+      "OEM": {},
+      "Aftermarket": {}
+    },
+    "By Customer Type": {
+      "Individual Vehicle Owners": {},
+      "Independent Repair Workshops": {},
+      "Authorized Service Centers": {},
+      "Fleet Operators": {},
+      "Insurance and Collision Repair Networks": {}
     },
     "By Region": {
       "North America": {
