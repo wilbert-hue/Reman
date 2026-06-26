@@ -15,7 +15,10 @@
     },
     "By Vehicle Type": {
       "Passenger Cars": {},
-      "Commercial Vehicle": {},
+      "Commercial Vehicle": {
+        "Light Commercial Vehicles": {},
+        "Medium and Heavy Commercial Vehicles": {}
+      },
       "Buses and Coaches": {},
       "Two-Wheelers": {},
       "Three-Wheelers": {},
